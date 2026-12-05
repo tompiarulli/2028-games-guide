@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.3](https://github.com/tompiarulli/2028-games-guide/compare/v1.13.2...v1.13.3) (2026-12-05)
+
+
+### Miscellaneous
+
+* **deps:** update dependency @types/node to v26.6.11 ([#248](https://github.com/tompiarulli/2028-games-guide/issues/248)) ([34798af](https://github.com/tompiarulli/2028-games-guide/commit/34798af161d3cc4e48ef9682e55ab13dd92e0f8a))
+* **deps:** update dependency @types/react to v19.3.3 ([#249](https://github.com/tompiarulli/2028-games-guide/issues/249)) ([3de335b](https://github.com/tompiarulli/2028-games-guide/commit/3de335b56c68c2e34ce70dca6464a74457b5ce0e))
+
 ## [1.13.2](https://github.com/tompiarulli/2028-games-guide/compare/v1.13.1...v1.13.2) (2026-11-28)
 
 
