@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.4](https://github.com/tompiarulli/2028-games-guide/compare/v1.13.3...v1.13.4) (2026-12-10)
+
+
+### Miscellaneous
+
+* **deps:** update dependency tailwind-merge to v3.7.3 ([#253](https://github.com/tompiarulli/2028-games-guide/issues/253)) ([a00529a](https://github.com/tompiarulli/2028-games-guide/commit/a00529ab6a00ccc40fadaabb8b8d3a89d49e1c34))
+
 ## [1.13.3](https://github.com/tompiarulli/2028-games-guide/compare/v1.13.2...v1.13.3) (2026-12-05)
 
 
