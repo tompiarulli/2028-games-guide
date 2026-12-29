@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.13.5](https://github.com/tompiarulli/2028-games-guide/compare/v1.13.4...v1.13.5) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** patch vulnerable transitive dependencies ([#264](https://github.com/tompiarulli/2028-games-guide/issues/264)) ([7214c4a](https://github.com/tompiarulli/2028-games-guide/commit/7214c4acf1f8ae867cf6500fdc0b9f35e681cacc))
+* **deps:** update dependency @tanstack/react-query to v5.108.10 ([#266](https://github.com/tompiarulli/2028-games-guide/issues/266)) ([f3fb5be](https://github.com/tompiarulli/2028-games-guide/commit/f3fb5be04f68cd773f997b6682127ac7ac238a09))
+
+
+### CI
+
+* **monitoring:** replace checkly with scheduled smoke tests ([#262](https://github.com/tompiarulli/2028-games-guide/issues/262)) ([e319771](https://github.com/tompiarulli/2028-games-guide/commit/e319771a8e14630f88dda66376a1e80be9b1080f))
+* **monitoring:** schedule smoke tests in checkly every 6 hours ([#272](https://github.com/tompiarulli/2028-games-guide/issues/272)) ([d600de8](https://github.com/tompiarulli/2028-games-guide/commit/d600de8b86cef7d3b2b8f8becae24e96c6be8c5c))
+* **renovate:** open dependency prs at any time and group minor updates ([#265](https://github.com/tompiarulli/2028-games-guide/issues/265)) ([a483563](https://github.com/tompiarulli/2028-games-guide/commit/a48356366e125d7a6cf47530374e50e42adb2275))
+
+
+### Miscellaneous
+
+* **deps:** update dependency @anthropic-ai/sdk to v1 ([#270](https://github.com/tompiarulli/2028-games-guide/issues/270)) ([1fc2a98](https://github.com/tompiarulli/2028-games-guide/commit/1fc2a987e3954c4014c1157fb20c65a11761f792))
+* **deps:** update dependency jsdom to v31 ([#271](https://github.com/tompiarulli/2028-games-guide/issues/271)) ([ec36a0a](https://github.com/tompiarulli/2028-games-guide/commit/ec36a0a63e5c9bd4ecc2c25dbe314871fcda213a))
+* **deps:** update dependency vitest to v5.1.2 ([#267](https://github.com/tompiarulli/2028-games-guide/issues/267)) ([195a7e8](https://github.com/tompiarulli/2028-games-guide/commit/195a7e82a760f421889df402b1e32de3f431a5e3))
+* **deps:** update minor and patch updates ([#268](https://github.com/tompiarulli/2028-games-guide/issues/268)) ([518ee3b](https://github.com/tompiarulli/2028-games-guide/commit/518ee3b639e9b7bde7afe6e5db0a163f63b116e6))
+* **deps:** update oxc tooling ([#269](https://github.com/tompiarulli/2028-games-guide/issues/269)) ([44f3be9](https://github.com/tompiarulli/2028-games-guide/commit/44f3be97358505b412acee9a645e054118434dc0))
+
 ## [1.13.4](https://github.com/tompiarulli/2028-games-guide/compare/v1.13.3...v1.13.4) (2026-12-29)
 
 
