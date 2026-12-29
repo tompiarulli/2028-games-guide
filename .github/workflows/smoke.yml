@@ -1,14 +1,11 @@
 name: Production smoke tests
 
-# Runs the Playwright tests tagged @smoke against the live site: after each deploy (called
-# by the release workflow) and every 30 minutes. GitHub emails whoever last edited the cron
-# line when a scheduled run fails.
+# Runs the Playwright tests tagged @smoke against the live site after each deploy (called by
+# the release workflow). Checkly runs them on a schedule (__checks__/smoke.check.ts), because
+# GitHub drops most frequent scheduled runs.
 on:
   workflow_call:
   workflow_dispatch:
-  schedule:
-    # Off the hour, when scheduled runs are most likely to be delayed or dropped.
-    - cron: '13,43 * * * *'
   # Try out changes to this file, including Renovate's action updates.
   pull_request:
     paths: [.github/workflows/smoke.yml]

@@ -16,6 +16,7 @@ The dev server runs on port 3000.
 - `pnpm preview` — Preview production build
 - `pnpm test` — Run tests with Vitest
 - `pnpm test:e2e` — Run the Playwright smoke tests against the production build (run `pnpm build` first; install the browser once with `pnpm exec playwright install chromium`)
+- `pnpm checkly deploy --preview` — Show what a deploy would change in Checkly (see [Monitoring](#monitoring))
 - `pnpm generate:paris-medals` — Rescrape Olympedia for Paris 2024 medal data (rarely needed)
 - `pnpm generate:sport-facts` — Regenerate per-sport reference facts in `src/data/sport-facts.json` (see [Regenerating sport facts](#regenerating-sport-facts))
 - `pnpm generate:venue-facts` — Regenerate per-venue reference facts in `src/data/venue-facts.json` (see [Regenerating venue facts](#regenerating-venue-facts))
@@ -169,11 +170,17 @@ The correction files are best for narrow, session-specific corrections; the sour
 
 ## Monitoring
 
-`.github/workflows/smoke.yml` runs the Playwright tests tagged `@smoke` in `e2e/smoke.spec.ts` against the live site, after each release and every 30 minutes. It checks out the latest release rather than `main`, so the tests match what's deployed.
+[Checkly](https://www.checklyhq.com) watches production, configured as code in `checkly.config.ts` and `__checks__/`:
 
-- **Alerts:** GitHub emails whoever last edited the cron line when a scheduled run fails. Failed runs keep their Playwright traces as an artifact.
-- **Limits:** GitHub can delay or drop scheduled runs when it's busy, and disables schedules in public repositories after 60 days without activity.
-- **Run it yourself:** start the workflow from the Actions tab, or run `ENVIRONMENT_URL=https://28games.tompiarulli.com pnpm test:e2e --grep @smoke`.
+- **Home page is up:** a URL monitor every 5 minutes from two regions, failing above 3 s.
+- **Session guide smoke tests:** the Playwright tests tagged `@smoke` in `e2e/smoke.spec.ts`, run every 6 hours against the live site.
+- **Alerts:** failures, recoveries and SSL expiry email Tom.
+
+After each release, the release workflow runs the same smoke tests from GitHub Actions (`.github/workflows/smoke.yml`), then updates the monitors with `checkly deploy`. The deploy needs the `CHECKLY_API_KEY` and `CHECKLY_ACCOUNT_ID` repository secrets (an API key and the account ID from Checkly's account settings).
+
+The free plan includes 1,000 browser check runs a month and stops running smoke tests when they're used up. Each run uses at least one, as does each retry and each `checkly test`, so keep them infrequent. That's also why the release workflow tests from GitHub Actions instead of Checkly.
+
+To run the smoke tests against production yourself, start the workflow from the Actions tab or run `ENVIRONMENT_URL=https://28games.tompiarulli.com pnpm test:e2e --grep @smoke`.
 
 ## Routing
 

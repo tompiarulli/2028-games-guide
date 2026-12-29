@@ -1,7 +1,8 @@
 import { expect, test } from './fixtures'
 
-// Tagged @smoke: .github/workflows/smoke.yml runs these against production after each
-// release and every 30 minutes. Keep them read-only and independent of the generated content.
+// Tagged @smoke: these run against production after each release
+// (.github/workflows/smoke.yml) and every 6 hours in Checkly. Keep them read-only and
+// independent of the generated content.
 
 test('/ loads the session list', { tag: '@smoke' }, async ({ page }) => {
   const response = await page.goto('/')
