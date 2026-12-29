@@ -60,6 +60,26 @@ jobs:
       contents: read
     uses: ./.github/workflows/smoke.yml
 
+  # Updates the Checkly monitors to match the release. Doesn't run any checks, so it uses
+  # none of the plan's check runs.
+  monitoring:
+    needs: smoke
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
+      CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec checkly deploy --force
+
   badges:
     needs: deploy
     permissions:
