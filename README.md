@@ -9,7 +9,7 @@
 **Use it from Claude or ChatGPT:** [setup takes two minutes](#ask-claude-or-chatgpt-about-sessions).
 
 [![CI](https://github.com/tompiarulli/2028-games-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/tompiarulli/2028-games-guide/actions/workflows/ci.yml)
-[![Checkly](https://api.checklyhq.com/v1/badges/groups/7317387)](CONTRIBUTING.md#monitoring)
+[![Production smoke tests](https://github.com/tompiarulli/2028-games-guide/actions/workflows/smoke.yml/badge.svg)](https://github.com/tompiarulli/2028-games-guide/actions/workflows/smoke.yml)
 [![Lighthouse performance](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftompiarulli%2F2028-games-guide%2Fbadges%2Fperformance.json&logo=lighthouse&logoColor=white)][lighthouse-report]
 [![Lighthouse accessibility](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftompiarulli%2F2028-games-guide%2Fbadges%2Faccessibility.json&logo=lighthouse&logoColor=white)][lighthouse-report]
 [![Lighthouse best practices](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftompiarulli%2F2028-games-guide%2Fbadges%2Fbest-practices.json&logo=lighthouse&logoColor=white)][lighthouse-report]
@@ -124,7 +124,7 @@ Agents that only fetch URLs can use [`/api/sessions.json`](https://28games.tompi
 - **UI:** Tailwind CSS v4, [Base UI](https://base-ui.com), and Lucide icons.
 - **Content pipeline:** TypeScript scripts that use the [Anthropic](https://www.anthropic.com) API for everything: Claude with web search for grounded research, then Claude for writing and scoring. They use prompt caching and batch requests to keep costs down.
 - **Quality:** strict TypeScript, Vitest and Testing Library, Playwright smoke tests, oxlint and oxfmt, and Lighthouse CI budgets on every pull request.
-- **Monitoring:** [Checkly](https://www.checklyhq.com), configured as code, checks uptime every 5 minutes and runs the Playwright smoke tests against production every 30.
+- **Monitoring:** GitHub Actions runs the Playwright smoke tests against production after each release and every 30 minutes.
 - **Delivery:** GitHub Actions, Release Please (versioning and changelog driven by conventional commits), Renovate, and Vercel (hosting, Web Analytics, Speed Insights).
 - **Development:** [Claude Code](https://claude.com/claude-code) for AI-assisted development. Its project instructions are committed in [`AGENTS.md`](AGENTS.md).
 

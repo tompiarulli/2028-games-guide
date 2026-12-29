@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures'
 
-// Tagged @smoke: Checkly runs these against production every 30 minutes, and against
-// each Vercel preview. Keep them read-only and independent of the generated content.
+// Tagged @smoke: .github/workflows/smoke.yml runs these against production after each
+// release and every 30 minutes. Keep them read-only and independent of the generated content.
 
 test('/ loads the session list', { tag: '@smoke' }, async ({ page }) => {
   const response = await page.goto('/')
