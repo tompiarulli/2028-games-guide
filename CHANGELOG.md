@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.13.4](https://github.com/tompiarulli/2028-games-guide/compare/v1.13.3...v1.13.4) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update tanstack ([#254](https://github.com/tompiarulli/2028-games-guide/issues/254)) ([c7df065](https://github.com/tompiarulli/2028-games-guide/commit/c7df065415650dc5728f0effe99132f9a3bb4be0))
+
+
+### Miscellaneous
+
+* **deps:** update dependency @modelcontextprotocol/sdk to v1.32.3 ([#258](https://github.com/tompiarulli/2028-games-guide/issues/258)) ([1413dcb](https://github.com/tompiarulli/2028-games-guide/commit/1413dcb18fc7b94d0471cac4a24ee4efd62c242a))
+* **deps:** update dependency @playwright/test to v1.66.1 ([#257](https://github.com/tompiarulli/2028-games-guide/issues/257)) ([61c3fb0](https://github.com/tompiarulli/2028-games-guide/commit/61c3fb03902a16b0979f3e2318e01ea34a25d0eb))
+* **deps:** update dependency @types/node to v26.6.12 ([#256](https://github.com/tompiarulli/2028-games-guide/issues/256)) ([01a3774](https://github.com/tompiarulli/2028-games-guide/commit/01a3774c10fa3997e5e6c8be9e45c0c35a213ed3))
+* **deps:** update dependency @types/react to v19.3.4 ([#259](https://github.com/tompiarulli/2028-games-guide/issues/259)) ([adcfc7a](https://github.com/tompiarulli/2028-games-guide/commit/adcfc7aa09bd5614c11644c61eb399855a2b1c38))
+* **deps:** update dependency nitro to v3.0.26122300 ([#260](https://github.com/tompiarulli/2028-games-guide/issues/260)) ([1450ed1](https://github.com/tompiarulli/2028-games-guide/commit/1450ed17b10150a58ddbdc470f24908d0e1e007d))
+* **deps:** update dependency sharp to v0.35.6 ([#252](https://github.com/tompiarulli/2028-games-guide/issues/252)) ([cbffc7b](https://github.com/tompiarulli/2028-games-guide/commit/cbffc7b565000949d52fa445465adfc36c81505e))
+* **deps:** update dependency tailwind-merge to v3.7.3 ([#253](https://github.com/tompiarulli/2028-games-guide/issues/253)) ([a00529a](https://github.com/tompiarulli/2028-games-guide/commit/a00529ab6a00ccc40fadaabb8b8d3a89d49e1c34))
+* **deps:** update dependency tsx to v4.23.16 ([#261](https://github.com/tompiarulli/2028-games-guide/issues/261)) ([dfd37fb](https://github.com/tompiarulli/2028-games-guide/commit/dfd37fbb9081404fd6f7da47b73f64ebd6718222))
+* **deps:** update github actions ([#251](https://github.com/tompiarulli/2028-games-guide/issues/251)) ([d65456d](https://github.com/tompiarulli/2028-games-guide/commit/d65456dea4ee5fdda04654a75d5ee0aef85e63da))
+
 ## [1.13.3](https://github.com/tompiarulli/2028-games-guide/compare/v1.13.2...v1.13.3) (2026-12-05)
 
 
