@@ -1,0 +1,57 @@
+name: Production smoke tests
+
+# Runs the Playwright tests tagged @smoke against the live site: after each deploy (called
+# by the release workflow) and every 30 minutes. GitHub emails whoever last edited the cron
+# line when a scheduled run fails.
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    # Off the hour, when scheduled runs are most likely to be delayed or dropped.
+    - cron: '13,43 * * * *'
+  # Try out changes to this file, including Renovate's action updates.
+  pull_request:
+    paths: [.github/workflows/smoke.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Production runs the latest release, and tests on `main` may cover unreleased changes.
+      - id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: refs/tags/${{ steps.release.outputs.tag }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Same browser cache as the e2e job in ci.yml.
+      - id: playwright
+        run: echo "version=$(pnpm exec playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - id: browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.browsers.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:e2e --grep @smoke
+        env:
+          ENVIRONMENT_URL: https://28games.tompiarulli.com
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: smoke-traces
+          path: test-results/

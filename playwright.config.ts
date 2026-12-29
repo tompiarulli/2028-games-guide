@@ -4,8 +4,8 @@ const PORT = 4173
 
 // Smoke tests against the production build, served as Vercel serves it
 // (scripts/serve-prod.mjs). Build it first with `pnpm build`. With ENVIRONMENT_URL set
-// (Checkly runs the @smoke tests against production or a preview this way), they run
-// against that site instead.
+// (.github/workflows/smoke.yml runs the @smoke tests against production this way), they
+// run against that site instead.
 const target = process.env.ENVIRONMENT_URL
 
 export default defineConfig({

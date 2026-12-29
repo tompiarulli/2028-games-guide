@@ -13,7 +13,7 @@ This file provides guidance to AI coding agents working with code in this reposi
 - `pnpm lighthouse` — Run Lighthouse CI (mobile) against `pnpm serve:prod`; budgets in `lighthouserc.json`. Requires a prior `pnpm build`
 - `pnpm screenshot [url] [outFile]` — Capture the README screenshot (defaults: production, `screenshot.png`). Run it manually after visible UI changes and commit the result
 - `pnpm test` — Run tests with Vitest (`vitest run`)
-- `pnpm test:e2e` — Playwright smoke tests (`e2e/`) against `pnpm serve:prod`, or against `ENVIRONMENT_URL` when set. Requires a prior `pnpm build`. Tests tagged `@smoke` also run in production as a Checkly check (`checkly.config.ts`, `__checks__/`)
+- `pnpm test:e2e` — Playwright smoke tests (`e2e/`) against `pnpm serve:prod`, or against `ENVIRONMENT_URL` when set. Requires a prior `pnpm build`. Tests tagged `@smoke` also run against production after each release and every 30 minutes (`.github/workflows/smoke.yml`)
 - `pnpm format:check` — Check formatting with oxfmt
 - `pnpm lint` — Lint with oxlint
 - `pnpm typecheck` — Type-check with `tsc --noEmit`
