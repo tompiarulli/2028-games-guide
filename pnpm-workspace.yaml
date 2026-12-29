@@ -6,4 +6,4 @@ allowBuilds:
 overrides:
   # TanStack Start's server core depends on h3 v2 through the `h3-v2` alias. Pinned to a
   # stable release for its security fixes; Renovate keeps it current.
-  h3-v2: npm:h3@2.0.8
+  h3-v2: npm:h3@2.1.2
