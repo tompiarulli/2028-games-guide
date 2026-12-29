@@ -19,6 +19,12 @@
   },
   "packageRules": [
     {
+      "description": "One PR for minor and patch updates, so they don't conflict with each other in the lockfile. Keep this first: the groups below override it. Nitro stays separate because it shapes the production server and routing",
+      "matchPackageNames": ["!nitro"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "minor and patch updates"
+    },
+    {
       "description": "TanStack packages are pinned and must move together",
       "matchPackageNames": ["@tanstack/**"],
       "groupName": "tanstack"
