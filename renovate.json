@@ -6,7 +6,6 @@
     ":semanticCommits",
     "helpers:pinGitHubActionDigests"
   ],
-  "schedule": ["before 6am on monday"],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "prConcurrentLimit": 10,
@@ -14,7 +13,9 @@
   "osvVulnerabilityAlerts": true,
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 6am on monday"]
+    "description": "Weekly, since a refresh is nearly always available. pnpm picks the versions, so Renovate has no release timestamp for minimumReleaseAge to check and would hold this back",
+    "schedule": ["* * * * 1"],
+    "minimumReleaseAge": null
   },
   "packageRules": [
     {
